@@ -13,13 +13,13 @@
 <style>
 :root{
   --ink:#101413; --ink-2:#3c4441; --muted:#5f6864; --line:#e3e7e5; --soft:#f4f7f5; --white:#fff;
-  --green:#0c6b47; --green-2:#0a5a3c; --green-tint:#e7f3ed; --red:#b4232a; --red-tint:#fbeceb;
+  --green:#0c6b47; --green-2:#0a5a3c; --green-tint:#e7f3ed; --red:#b4232a; --red-tint:#fbeceb; --amber:#9a6412; --amber-tint:#fbf3e4;
   --max:1160px; --r:14px; --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-table,.kpi b{font-variant-numeric:tabular-nums}
+table,.kpi b,.num-t{font-variant-numeric:tabular-nums}
 ::selection{background:var(--green);color:#fff}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
@@ -44,7 +44,7 @@ section{padding:112px 0}
 .btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -14px rgba(16,20,19,.25)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--p,0))}
@@ -57,9 +57,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links .btn{padding:10px 16px;font-size:15px}
 
 /* hero */
-.hero{padding:80px 0 72px}
+.hero{padding:80px 0 72px;position:relative;overflow:hidden}
+.grid-lines{position:absolute;inset:0;pointer-events:none}
+.grid-lines i{position:absolute;background:var(--line)}
+.grid-lines .v{top:0;bottom:0;width:1px;transform-origin:50% 0}
+.grid-lines .h{left:0;right:0;height:1px;transform-origin:0 50%}
+.hero .wrap{position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(var(--green-tint),var(--green-tint)) 0 88%/var(--u,100%) .32em no-repeat}
+.hero h1 em{font-style:normal;color:var(--green)}
 .hero .lead{margin-top:24px}
 .scan{margin-top:36px;max-width:540px}
 .scan-row{display:flex;gap:8px;padding:8px;background:var(--white);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 30px -12px rgba(16,20,19,.18);transition:border-color .2s,box-shadow .3s}
@@ -77,16 +82,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @keyframes nudge{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 
 /* AI answer card */
-.answer{margin:0;background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(16,20,19,.28),0 2px 6px rgba(16,20,19,.04);overflow:hidden}
+.answer{margin:0;background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(16,20,19,.28),0 2px 6px rgba(16,20,19,.04);overflow:hidden;position:relative}
 .answer-top{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
 .answer-top b{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.answer-body{padding:22px 22px 24px;min-height:330px}
-.ask{margin-left:auto;max-width:86%;background:var(--soft);border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:15px}
-.typing{display:none;gap:5px;padding:16px 0 4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#b9c2be;animation:blink 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.answer-body{padding:22px 22px 24px;min-height:340px}
+.ask{margin-left:auto;max-width:86%;background:var(--soft);border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:15px;min-height:48px}
+.caret{display:inline-block;width:1.5px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.thinking{display:none;margin-top:18px;font-size:14px;font-weight:500;color:var(--muted);animation:pulse 1.2s ease-in-out infinite}
 .reply{margin-top:18px;font-size:15px;color:var(--ink-2)}
 .picks{list-style:none;margin:12px 0 0;padding:0}
 .picks li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
@@ -98,33 +102,100 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .missing .rank{background:#fff;color:var(--red)}
 .answer-foot{padding:12px 20px;background:var(--soft);font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
 
-/* facts strip */
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);overflow:hidden}
-.facts-track{display:flex;justify-content:center;max-width:var(--max);margin:0 auto;padding:0 12px}
-.facts ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:6px 0}
+/* facts row */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+.facts ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;margin:0 auto;padding:6px 12px;max-width:var(--max)}
 .facts li{display:flex;align-items:center;gap:10px;padding:14px 22px;font-weight:500;white-space:nowrap;color:var(--ink-2)}
 .facts li svg{width:16px;height:16px;color:var(--green)}
 
-/* problem */
-.problem{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.problem .sub{margin-top:20px}
-.sources{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white)}
-.sources header{padding:16px 22px;font-weight:600;border-bottom:1px solid var(--line);background:var(--soft);font-size:15px}
-.src{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 22px;border-top:1px solid var(--line)}
-.src:first-of-type{border-top:0}
-.src b{font-weight:600}
-.src small{grid-column:1/-1;color:var(--muted);font-size:14.5px}
-.tag{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--green-tint);color:var(--green);align-self:start;white-space:nowrap}
+/* scroll-lit statement */
+.statement{font-size:clamp(28px,3.6vw,46px);line-height:1.2;letter-spacing:-.025em;font-weight:600;max-width:24ch;margin:0}
+.statement .w{transition:opacity .35s,filter .35s,color .35s}
+.js .statement .w{opacity:.16;filter:blur(2px)}
+.js .statement .w.lit{opacity:1;filter:none}
+.statement .w.hot{color:var(--green)}
+.sources{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink)}
+.src{padding:22px 24px 6px 0;margin-right:24px}
+.src b{display:block;font-weight:600;font-size:17px}
+.src small{display:block;color:var(--muted);font-size:15px;margin-top:6px}
+.tag{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--green-tint);color:var(--green);white-space:nowrap;display:inline-block}
+.src .tag{margin-bottom:10px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.step{padding:0 28px 0 0;position:relative}
-.step .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--white);border:1.5px solid var(--line);color:var(--muted);font-weight:700;margin-bottom:22px;position:relative;z-index:1;transition:background .4s,border-color .4s,color .4s}
-.step.on .num{background:var(--green);border-color:var(--green);color:#fff}
-.track{position:absolute;top:20px;left:20px;right:28px;height:2px;background:var(--line)}
-.track i{position:absolute;inset:0;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--s,1))}
-.step .when{font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px;display:block}
-.step p{color:var(--muted);margin-top:10px;font-size:16px}
+/* chapters (how it works) */
+.chapters{position:relative}
+.chap-sticky{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.chap-list{position:relative;padding-left:28px}
+.rail{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
+.rail i{position:absolute;inset:0;background:var(--green);transform-origin:50% 0;transform:scaleY(var(--rp,0))}
+.chap{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 0;font:inherit;color:inherit;cursor:pointer;position:relative}
+.chap .no{font-size:13px;font-weight:600;color:var(--muted);transition:color .3s}
+.chap h3{font-size:24px;color:#6f7874;transition:color .3s;margin-top:2px}
+.chap p{color:var(--muted);font-size:16px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s;margin-top:0;max-width:40ch}
+.chap .bar{display:none}
+.chap.on .no{color:var(--green)}
+.chap.on h3{color:var(--ink)}
+.chap.on p{max-height:140px;opacity:1;margin-top:8px}
+.window{border:1px solid var(--line);border-radius:18px;background:var(--white);box-shadow:0 40px 80px -40px rgba(16,20,19,.35),0 2px 6px rgba(16,20,19,.04);overflow:hidden}
+.win-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.win-top i{width:10px;height:10px;border-radius:50%;background:#d9dedb}
+.win-top span{margin-left:10px;font-size:12.5px;color:var(--muted)}
+.win-top em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.panels{position:relative;height:480px}
+.panel{position:absolute;inset:0;padding:24px;opacity:0;visibility:hidden;transform:translateY(12px);filter:blur(6px);transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s var(--ease),visibility 0s .5s}
+.panel.active{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.p-title{font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.p-title small{font-weight:500;color:var(--muted);font-size:13px}
+/* timeline items: hidden until their moment */
+.js .panel [data-at]{opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s var(--ease)}
+.js .panel [data-at].on{opacity:1;transform:none;filter:none}
+.prompt{margin-top:16px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.prompt svg{width:16px;height:16px;color:var(--muted);flex:none}
+.skel{margin-top:18px;display:grid;gap:10px}
+.skel i{display:block;height:12px;border-radius:999px;background:#edf0ee;animation:pulse 1.2s ease-in-out infinite}
+.skel i:nth-child(2){width:80%}.skel i:nth-child(3){width:60%}
+@keyframes pulse{50%{opacity:.45}}
+.js .panel .skel.gone{display:none}
+.rows{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);font-size:14px}
+.row:first-child{border-top:0}
+.row .q{color:var(--ink-2)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.y{background:var(--green-tint);color:var(--green)}
+.pill.n{background:var(--red-tint);color:var(--red)}
+.score{margin-top:14px;display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--muted)}
+.score b{font-size:28px;color:var(--red);letter-spacing:-.03em}
+.fix{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{margin-top:12px}
+.box{width:22px;height:22px;border-radius:7px;border:1.5px solid #c9d0cd;display:grid;place-items:center;transition:background .3s,border-color .3s;margin-top:1px}
+.box svg{width:14px;height:14px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
+.fix.done .box{background:var(--green);border-color:var(--green)}
+.fix.done .box svg{opacity:1;transform:none}
+.fix b{font-weight:600;font-size:15px;display:block}
+.fix small{color:var(--muted);font-size:13.5px}
+.feed{margin-top:14px;display:grid;gap:10px}
+.card{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 20px -14px rgba(16,20,19,.25)}
+.js .panel .card[data-at]{transform:translateY(-14px) rotate(-1.5deg) scale(.97)}
+.js .panel .card[data-at].on{transform:none}
+.card .ico{width:36px;height:36px;border-radius:10px}
+.card b{font-weight:600;font-size:14.5px;display:block}
+.card small{color:var(--muted);font-size:13px}
+.card .day{font-size:12px;font-weight:600;color:var(--muted)}
+.card .pill{font-size:11.5px}
+.chart{margin-top:6px;width:100%;height:auto;display:block}
+.chart .gl{stroke:#edf0ee}
+.chart text{font:500 11px "Schibsted Grotesk",sans-serif;fill:#7a837f}
+.chart .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.chart .ln.on{transition:stroke-dashoffset 1.4s var(--ease);stroke-dashoffset:0}
+.chart .pt{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.chart .pt.on{transform:scale(1)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.mini-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini-kpis div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mini-kpis small{display:block;font-size:12.5px;color:var(--muted)}
+.mini-kpis b{font-size:24px;letter-spacing:-.03em}
+.mini-kpis em{font-style:normal;font-size:13px;color:var(--green);font-weight:600;margin-left:6px}
 
 /* what you get */
 .get{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
@@ -134,6 +205,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .ico{width:44px;height:44px;border-radius:12px;background:var(--green-tint);color:var(--green);display:grid;place-items:center;transition:background .3s,color .3s}
 .item:hover .ico{background:var(--green);color:#fff}
 .ico svg{width:22px;height:22px}
+.card .ico svg{width:18px;height:18px}
 .item h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .item p{color:var(--muted);margin-top:6px;font-size:16px}
 
@@ -155,21 +227,18 @@ table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 th,td{text-align:left;padding:15px 26px;border-bottom:1px solid var(--line)}
 th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft)}
 tr:last-child td{border-bottom:0}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
-.pill.y{background:var(--green-tint);color:var(--green)}
-.pill.n{background:var(--red-tint);color:var(--red)}
 .report-note{margin-top:18px;font-size:14px;color:#aab3af}
 
-/* trades */
-.trades{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.trade{padding:26px 26px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
-.trade:hover{background:var(--soft)}
-.trade b{font-size:18px;font-weight:600}
-.trade q{display:block;margin-top:8px;color:var(--muted);font-size:15.5px}
+/* question marquee */
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee + .marquee{margin-top:14px}
+.m-track{display:flex;gap:14px;width:max-content}
+.chip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:12px 20px 12px 12px;background:#fff;white-space:nowrap;font-size:15.5px;color:var(--ink-2)}
+.chip b{font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-tint);border-radius:999px;padding:4px 10px}
 
 /* pricing */
 .pricing{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.plan{border:1px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;background:var(--white);transition:transform .4s var(--ease),box-shadow .4s}
+.plan{border:1px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;background:var(--white);transition:transform .4s var(--ease)}
 .plan:hover{transform:translateY(-4px)}
 .plan.main{border:2px solid var(--green);box-shadow:0 30px 60px -36px rgba(16,20,19,.35)}
 .plan .badge{align-self:flex-start;font-size:13px;font-weight:600;background:var(--green);color:#fff;padding:5px 12px;border-radius:999px;margin-bottom:18px}
@@ -223,36 +292,62 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
-/* motion (only with JS and when the visitor allows motion) */
+/* motion */
 @media (prefers-reduced-motion:no-preference){
-  .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
-  .js .rv.in{opacity:1;transform:none}
-  .js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:up .9s var(--ease) forwards;animation-delay:calc(var(--i)*60ms + .1s)}
-  .js .hero .lead,.js .hero .scan{opacity:0;animation:up .9s var(--ease) forwards}
-  .js .hero .lead{animation-delay:.55s}.js .hero .scan{animation-delay:.7s}
-  .js .hero h1 em{--u:0%;transition:background-size .9s var(--ease) 1s}
-  .js .hero.ready h1 em{--u:100%}
-  .js .answer{opacity:0;transform:translateY(30px) scale(.97);animation:up 1s var(--ease) .35s forwards}
-  .js .answer .ask,.js .answer .reply,.js .answer .picks li,.js .answer .missing{opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
+  .js .rv{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none;filter:none}
+  .js .hero .in-1,.js .hero .in-2,.js .hero .in-3{opacity:0;transform:translateY(14px);filter:blur(6px);animation:enter .6s var(--ease) forwards}
+  .js .hero .in-2{animation-delay:.1s}.js .hero .in-3{animation-delay:.2s}
+  .js .answer{opacity:0;transform:translateY(24px) scale(.98);animation:enter .9s var(--ease) .25s forwards}
+  .js .answer .reply,.js .answer .picks li,.js .answer .missing{opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
   .js .answer .show{opacity:1 !important;transform:none !important;filter:none !important}
-  .js .answer .typing.on{display:flex}
-  .js .facts li{opacity:0;transform:translateY(10px);animation:up .7s var(--ease) forwards;animation-delay:calc(1.1s + var(--k)*90ms)}
-  @keyframes up{to{opacity:1;transform:none}}
+  .js .answer .thinking.on{display:block}
+  .js .grid-lines .v{transform:scaleY(0);animation:drawV 1.4s var(--ease) forwards;animation-delay:var(--d)}
+  .js .grid-lines .h{transform:scaleX(0);animation:drawH 1.6s var(--ease) forwards;animation-delay:var(--d)}
+  .js .facts li{opacity:0;transform:translateY(10px);filter:blur(4px);animation:enter .6s var(--ease) forwards;animation-delay:calc(.9s + var(--k)*80ms)}
+  .js .m-track{animation:marquee 60s linear infinite}
+  .js .marquee.rev .m-track{animation-direction:reverse;animation-duration:70s}
+  .marquee:hover .m-track{animation-play-state:paused}
+  @keyframes enter{to{opacity:1;transform:none;filter:none}}
+  @keyframes drawV{to{transform:scaleY(1)}}
+  @keyframes drawH{to{transform:scaleX(1)}}
+  @keyframes marquee{to{transform:translateX(calc(-50% - 7px))}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .js .statement .w{opacity:1;filter:none}
+  .marquee{overflow-x:auto}
+  .m-track [aria-hidden]{display:none}
+}
+
+/* desktop: pinned chapters scrubbed by scroll */
+@media (min-width:981px) and (prefers-reduced-motion:no-preference){
+  .js .chapters{height:330vh}
+  .js .chap-sticky{position:sticky;top:96px;min-height:calc(100vh - 120px)}
 }
 
 @media (max-width:980px){
   section{padding:80px 0}
   .hero{padding:48px 0 56px}
-  .hero-grid,.problem,.get,.faq,.pricing,.final{grid-template-columns:1fr;gap:40px}
+  .hero-grid,.get,.faq,.pricing,.final,.chap-sticky{grid-template-columns:1fr;gap:40px}
   .get .head{position:static}
-  .steps{grid-template-columns:1fr 1fr;gap:40px 0}
-  .track{display:none}
-  .trades{grid-template-columns:1fr 1fr}
+  .grid-lines .v{display:none}
+  .sources{grid-template-columns:1fr 1fr}
   .links a:not(.btn){display:none}
   .final{padding:48px 32px}
+  /* chapters become auto-playing tabs */
+  .chap-list{padding-left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rail{display:none}
+  .chap{padding:10px 0 0;border-top:0}
+  .chap h3{font-size:15px}
+  .chap .no{font-size:12px}
+  .chap p{display:none}
+  .chap .bar{display:block;height:2px;background:var(--line);margin-bottom:10px;overflow:hidden}
+  .chap .bar i{display:block;height:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(0)}
+  .chap.done .bar i{transform:scaleX(1)}
+  .chap.on .bar i{animation:fill var(--dur,6s) linear forwards}
+  @keyframes fill{to{transform:scaleX(1)}}
+  .chap-text{display:block}
 }
 @media (max-width:600px){
   .wrap{padding:0 20px}
@@ -261,7 +356,7 @@ footer a:hover{color:var(--ink)}
   .scan-row{flex-direction:column;padding:6px}
   .scan .sep{width:auto;height:1px;margin:0 10px}
   .scan .btn{justify-content:center}
-  .steps,.trades{grid-template-columns:1fr}
+  .sources{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr}
   .kpi{border-left:0;border-top:1px solid var(--line)}
   .kpi:first-child{border-top:0}
@@ -270,7 +365,18 @@ footer a:hover{color:var(--ink)}
   .final{padding:40px 22px;border-radius:20px}
   .picks .meta{display:none}
   .answer-body{min-height:0}
+  .panels{height:auto}
+  .panel{position:relative;inset:auto}
+  .panel:not(.active){display:none}
+  .chap .no{display:none}
+  .chap h3{font-size:14px;line-height:1.2}
+  .panel{padding:18px}
+  .row{grid-template-columns:1fr auto;}
+  .row .pill:last-child{display:none}
+  .card{grid-template-columns:32px 1fr}
+  .card .day{display:none}
 }
+.chap-text{display:none;margin-top:20px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -278,12 +384,15 @@ footer a:hover{color:var(--ink)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 </svg>
 
 <nav id="nav">
@@ -301,11 +410,15 @@ footer a:hover{color:var(--ink)}
 </nav>
 
 <header class="hero" id="hero">
+  <div class="grid-lines" aria-hidden="true">
+    <i class="v" style="left:8%;--d:.05s"></i><i class="v" style="left:50%;--d:.2s"></i><i class="v" style="left:92%;--d:.35s"></i>
+    <i class="h" style="top:28px;--d:.1s"></i><i class="h" style="bottom:28px;--d:.3s"></i>
+  </div>
   <div class="wrap hero-grid">
     <div>
-      <h1>Get picked when customers <em>ask AI</em> who to hire.</h1>
-      <p class="lead">Ask ChatGPT for a roofer, dentist or lawyer in your town and it names two or three businesses. We work on what it reads, mostly your reviews and the local sites it trusts, and check every month whether you made the list.</p>
-      <form class="scan" data-scan novalidate>
+      <h1 class="in-1">Get picked when customers <em>ask AI</em> who to hire.</h1>
+      <p class="lead in-2">Ask ChatGPT for a roofer, dentist or lawyer in your town and it names two or three businesses. We work on what it reads, mostly your reviews and the local sites it trusts, and check every month whether you made the list.</p>
+      <form class="scan in-3" data-scan novalidate>
         <div class="scan-row">
           <label for="b1" hidden>Business name</label>
           <input id="b1" name="business" placeholder="Business name" autocomplete="organization" required>
@@ -326,8 +439,8 @@ footer a:hover{color:var(--ink)}
     <figure class="answer" id="answer" aria-label="A real ChatGPT answer about roofers in Largo, Florida">
       <div class="answer-top"><b><span class="dot"></span>ChatGPT</b><span>Real answer from Dec 2026, names hidden</span></div>
       <div class="answer-body">
-        <div class="ask">Who is the best roofing company in Largo, Florida for a roof replacement?</div>
-        <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ask"><span class="ask-text">Who is the best roofing company in Largo, Florida for a roof replacement?</span></div>
+        <div class="thinking" aria-hidden="true">Searching the web…</div>
         <div class="reply">Here are my top picks:
           <ol class="picks">
             <li><span class="rank">1</span><strong>Roofer A</strong><span class="meta">5.0 ★ · 139 reviews</span></li>
@@ -343,30 +456,24 @@ footer a:hover{color:var(--ink)}
 </header>
 
 <div class="facts">
-  <div class="facts-track">
-    <ul>
-      <li style="--k:0"><svg><use href="#i-check"/></svg>From $750 a month</li>
-      <li style="--k:1"><svg><use href="#i-check"/></svg>Month to month</li>
-      <li style="--k:2"><svg><use href="#i-check"/></svg>No setup fee</li>
-      <li style="--k:3"><svg><use href="#i-check"/></svg>We do the work for you</li>
-      <li style="--k:4"><svg><use href="#i-check"/></svg>Real reviews from real customers only</li>
-      <li style="--k:5"><svg><use href="#i-check"/></svg>Checked against the same questions every month</li>
-    </ul>
-  </div>
+  <ul>
+    <li style="--k:0"><svg><use href="#i-check"/></svg>From $750 a month</li>
+    <li style="--k:1"><svg><use href="#i-check"/></svg>Month to month</li>
+    <li style="--k:2"><svg><use href="#i-check"/></svg>No setup fee</li>
+    <li style="--k:3"><svg><use href="#i-check"/></svg>We do the work for you</li>
+    <li style="--k:4"><svg><use href="#i-check"/></svg>Real reviews from real customers only</li>
+    <li style="--k:5"><svg><use href="#i-check"/></svg>Checked against the same questions every month</li>
+  </ul>
 </div>
 
-<section>
-  <div class="wrap problem">
-    <div class="rv">
-      <h2>AI now gives your customers a shortlist</h2>
-      <p class="sub">Someone asks ChatGPT who to call, gets two or three names and phones one of them. If you aren't in that answer, you never hear about the job, and your ads and SEO reports won't show you missed it.</p>
-    </div>
-    <div class="sources rv" style="--d:.1s">
-      <header>What decides who gets named</header>
-      <div class="src"><b>Local "best of" websites</b><span class="tag">ChatGPT cited these</span><small>In our Largo test, ChatGPT's three sources ranked roofers mainly by Google rating and review count.</small></div>
-      <div class="src"><b>Your Google reviews</b><span class="tag">Matters most</span><small>How many you have, and your star rating.</small></div>
-      <div class="src"><b>Your Google Business Profile</b><small>Your services, service area, photos and answers to common questions.</small></div>
-      <div class="src"><b>Your website</b><small>Pages that say plainly what you do and which towns you cover.</small></div>
+<section id="problem">
+  <div class="wrap">
+    <h2 class="statement" id="statement" data-hot="shortlist,never,missed">Someone asks ChatGPT who to call. It gives them a shortlist of two or three names, and they phone one. If you aren't on it, you never hear about the job, and none of your reports show what you missed.</h2>
+    <div class="sources">
+      <div class="src rv"><span class="tag">ChatGPT cited these</span><b>Local "best of" websites</b><small>In our Largo test, its three sources ranked roofers mainly by Google rating and review count.</small></div>
+      <div class="src rv" style="--d:.08s"><span class="tag">Matters most</span><b>Your Google reviews</b><small>How many you have, and your star rating.</small></div>
+      <div class="src rv" style="--d:.16s"><span class="tag">You control it</span><b>Your Google Business Profile</b><small>Services, service area, photos and answers to common questions.</small></div>
+      <div class="src rv" style="--d:.24s"><span class="tag">You control it</span><b>Your website</b><small>Pages that say plainly what you do and which towns you cover.</small></div>
     </div>
   </div>
 </section>
@@ -377,12 +484,75 @@ footer a:hover{color:var(--ink)}
       <h2>How it works</h2>
       <p class="sub">The first two steps are free, so you can see the problem before you pay us anything.</p>
     </div>
-    <div class="steps" id="steps">
-      <span class="track" aria-hidden="true"><i></i></span>
-      <div class="step rv"><span class="num">1</span><span class="when">Free</span><h3>Scan</h3><p>We ask ChatGPT and Google's AI 10 questions your customers would ask in your city, and note who gets named.</p></div>
-      <div class="step rv" style="--d:.08s"><span class="num">2</span><span class="when">Free, 15 minutes</span><h3>Call</h3><p>We share our screen, show you the answers, and tell you the 3 things we'd fix first. You can do them yourself if you'd rather.</p></div>
-      <div class="step rv" style="--d:.16s"><span class="num">3</span><span class="when">Every month</span><h3>We do the work</h3><p>Reviews, directory listings, your Google profile and new pages on your site.</p></div>
-      <div class="step rv" style="--d:.24s"><span class="num">4</span><span class="when">Day 90</span><h3>We check</h3><p>We ask the same 15 questions as on day one. If you're not named in more answers than before, month four is free.</p></div>
+  </div>
+  <div class="chapters" id="chapters">
+    <div class="wrap chap-sticky">
+      <div>
+        <div class="chap-list" role="tablist" aria-label="How it works">
+          <span class="rail" aria-hidden="true"><i></i></span>
+          <button class="chap on" role="tab" aria-selected="true" data-i="0"><span class="bar"><i></i></span><span class="no">01 · Free</span><h3>Scan</h3><p>We ask ChatGPT and Google's AI 10 questions your customers would ask in your city, and note who gets named.</p></button>
+          <button class="chap" role="tab" aria-selected="false" data-i="1"><span class="bar"><i></i></span><span class="no">02 · Free, 15 minutes</span><h3>Your 3 fixes</h3><p>On a short call we show you the answers and the three changes we'd make first. You can do them yourself if you'd rather.</p></button>
+          <button class="chap" role="tab" aria-selected="false" data-i="2"><span class="bar"><i></i></span><span class="no">03 · Every month</span><h3>We do the work</h3><p>Review requests, replies, directory listings, your Google profile and new pages on your site.</p></button>
+          <button class="chap" role="tab" aria-selected="false" data-i="3"><span class="bar"><i></i></span><span class="no">04 · Every month</span><h3>Report</h3><p>We ask the same 15 questions each month and show you how often you're named. On day 90, if that number hasn't gone up, month four is free.</p></button>
+        </div>
+        <p class="chap-text" id="chapText" aria-live="polite"></p>
+      </div>
+
+      <div class="window" aria-label="Example screens">
+        <div class="win-top"><i></i><i></i><i></i><span>pickedly · Largo roofing</span><em>Example</em></div>
+        <div class="panels">
+
+          <div class="panel active" data-p="0" role="tabpanel">
+            <div class="p-title">Free AI scan <small>Roofing · Largo, FL</small></div>
+            <div class="prompt"><svg><use href="#i-search"/></svg><span data-type="best roofing company in Largo for a roof replacement" data-at="200"></span><span class="caret"></span></div>
+            <div class="skel" data-skel="2300"><i></i><i></i><i></i></div>
+            <div class="rows">
+              <div class="row" data-at="2400"><span class="q">Best roofing company in Largo</span><span class="pill n">ChatGPT: no</span><span class="pill n">Google: no</span></div>
+              <div class="row" data-at="2600"><span class="q">Roof leak repair near me</span><span class="pill n">ChatGPT: no</span><span class="pill y">Google: #4</span></div>
+              <div class="row" data-at="2800"><span class="q">Roofer for storm damage claims</span><span class="pill n">ChatGPT: no</span><span class="pill n">Google: no</span></div>
+              <div class="row" data-at="3000"><span class="q">Affordable metal roof installer</span><span class="pill n">ChatGPT: no</span><span class="pill n">Google: no</span></div>
+            </div>
+            <div class="score" data-at="3300"><b class="num-t">1 of 10</b>answers named you</div>
+          </div>
+
+          <div class="panel" data-p="1" role="tabpanel">
+            <div class="p-title">Your 3 fixes <small>Biggest effect first</small></div>
+            <div class="fix" data-at="150" data-done="900"><span class="box"><svg><use href="#i-check"/></svg></span><div><b>Get listed on the 3 "best roofers in Largo" sites ChatGPT used</b><small>You're missing from two of them.</small></div><span class="pill y">Directories</span></div>
+            <div class="fix" data-at="350" data-done="1500"><span class="box"><svg><use href="#i-check"/></svg></span><div><b>Ask every customer for a Google review after the job</b><small>The roofers ChatGPT named have a 4.9 to 5.0 rating.</small></div><span class="pill y">Reviews</span></div>
+            <div class="fix" data-at="550" data-done="2100"><span class="box"><svg><use href="#i-check"/></svg></span><div><b>Add a "Roof replacement in Largo" page to your site</b><small>Right now your site doesn't say which towns you serve.</small></div><span class="pill y">Website</span></div>
+          </div>
+
+          <div class="panel" data-p="2" role="tabpanel">
+            <div class="p-title">This week <small>Done for you</small></div>
+            <div class="feed">
+              <div class="card" data-at="150"><span class="ico"><svg><use href="#i-msg"/></svg></span><div><b>Review request sent</b><small>Roof repair on Oak St</small></div><span class="day">Mon</span></div>
+              <div class="card" data-at="450"><span class="ico"><svg><use href="#i-star"/></svg></span><div><b>Replied to a new 5★ review</b><small>"Showed up on time and cleaned up after"</small></div><span class="day">Tue</span></div>
+              <div class="card" data-at="750"><span class="ico"><svg><use href="#i-list"/></svg></span><div><b>Listing claimed on a local "best roofers" site</b><small>Phone number and service area corrected</small></div><span class="day">Wed</span></div>
+              <div class="card" data-at="1050"><span class="ico"><svg><use href="#i-camera"/></svg></span><div><b>4 job photos added to your Google profile</b><small>Metal roof install, Seminole</small></div><span class="day">Thu</span></div>
+              <div class="card" data-at="1350"><span class="ico"><svg><use href="#i-page"/></svg></span><div><b>New page drafted: Storm damage repair in Largo</b><small>Waiting for your OK</small></div><span class="pill n" style="background:var(--amber-tint);color:var(--amber)">Needs you</span></div>
+            </div>
+          </div>
+
+          <div class="panel" data-p="3" role="tabpanel">
+            <div class="p-title">Times named, out of 15 questions <small>Example numbers</small></div>
+            <svg class="chart" viewBox="0 0 520 220" aria-hidden="true">
+              <g class="gl"><line x1="40" y1="30" x2="510" y2="30"/><line x1="40" y1="80" x2="510" y2="80"/><line x1="40" y1="130" x2="510" y2="130"/><line x1="40" y1="180" x2="510" y2="180"/></g>
+              <text x="28" y="34" text-anchor="end">8</text><text x="28" y="84" text-anchor="end">6</text><text x="28" y="134" text-anchor="end">4</text><text x="28" y="184" text-anchor="end">2</text>
+              <text x="60" y="210" text-anchor="middle">Start</text><text x="210" y="210" text-anchor="middle">Month 1</text><text x="360" y="210" text-anchor="middle">Month 2</text><text x="490" y="210" text-anchor="middle">Month 3</text>
+              <path class="ln" data-line="300" stroke="#9aa39f" d="M60 155 L210 130 L360 105 L490 80"/>
+              <path class="ln" data-line="500" stroke="#0c6b47" d="M60 205 L210 180 L360 155 L490 130"/>
+              <g fill="#9aa39f"><circle class="pt" data-pt="700" cx="60" cy="155" r="5"/><circle class="pt" data-pt="900" cx="210" cy="130" r="5"/><circle class="pt" data-pt="1100" cx="360" cy="105" r="5"/><circle class="pt" data-pt="1300" cx="490" cy="80" r="5"/></g>
+              <g fill="#0c6b47"><circle class="pt" data-pt="800" cx="60" cy="205" r="5"/><circle class="pt" data-pt="1000" cx="210" cy="180" r="5"/><circle class="pt" data-pt="1200" cx="360" cy="155" r="5"/><circle class="pt" data-pt="1400" cx="490" cy="130" r="5"/></g>
+            </svg>
+            <div class="legend"><span><i style="background:#0c6b47"></i>ChatGPT</span><span><i style="background:#9aa39f"></i>Google AI</span></div>
+            <div class="mini-kpis">
+              <div data-at="1500"><small>Named by ChatGPT</small><b class="num-t">4 of 15</b><em>was 1</em></div>
+              <div data-at="1650"><small>Named by Google AI</small><b class="num-t">6 of 15</b><em>was 3</em></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -435,19 +605,23 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section>
+<section style="padding-bottom:96px">
   <div class="wrap">
     <div class="head rv">
       <h2>Who this is for</h2>
-      <p class="sub">Businesses where one new customer pays for months of this. Here's what their customers type into AI:</p>
+      <p class="sub">Businesses where one new customer pays for months of this. These are the kinds of questions their customers type into AI.</p>
     </div>
-    <div class="trades">
-      <div class="trade rv"><b>Roofers and contractors</b><q>Who's the best roofer near me for a full replacement?</q></div>
-      <div class="trade rv" style="--d:.06s"><b>HVAC and plumbing</b><q>Reliable AC repair that can come out today?</q></div>
-      <div class="trade rv" style="--d:.12s"><b>Dentists and clinics</b><q>Good family dentist taking new patients nearby?</q></div>
-      <div class="trade rv"><b>Law firms</b><q>Best personal injury lawyer in my city?</q></div>
-      <div class="trade rv" style="--d:.06s"><b>Accountants</b><q>Small business accountant who knows restaurants?</q></div>
-      <div class="trade rv" style="--d:.12s"><b>Med spas, real estate, home services</b><q>Who do people around here recommend?</q></div>
+  </div>
+  <div class="marquee" aria-label="Example customer questions">
+    <div class="m-track">
+      <div style="display:flex;gap:14px"><span class="chip"><b>Roofer</b>Who's the best roofer near me for a full replacement?</span><span class="chip"><b>HVAC</b>Reliable AC repair that can come out today?</span><span class="chip"><b>Dentist</b>Good family dentist taking new patients nearby?</span><span class="chip"><b>Lawyer</b>Best personal injury lawyer in my city?</span><span class="chip"><b>Plumber</b>Emergency plumber open now who won't overcharge?</span><span class="chip"><b>Accountant</b>Small business accountant who knows restaurants?</span></div>
+      <div style="display:flex;gap:14px" aria-hidden="true"><span class="chip"><b>Roofer</b>Who's the best roofer near me for a full replacement?</span><span class="chip"><b>HVAC</b>Reliable AC repair that can come out today?</span><span class="chip"><b>Dentist</b>Good family dentist taking new patients nearby?</span><span class="chip"><b>Lawyer</b>Best personal injury lawyer in my city?</span><span class="chip"><b>Plumber</b>Emergency plumber open now who won't overcharge?</span><span class="chip"><b>Accountant</b>Small business accountant who knows restaurants?</span></div>
+    </div>
+  </div>
+  <div class="marquee rev" aria-hidden="true">
+    <div class="m-track">
+      <div style="display:flex;gap:14px"><span class="chip"><b>Med spa</b>Where do people around here go for Botox?</span><span class="chip"><b>Realtor</b>Which real estate agent sells homes fastest here?</span><span class="chip"><b>Electrician</b>Licensed electrician for a panel upgrade near me?</span><span class="chip"><b>Contractor</b>Kitchen remodel contractor with good reviews?</span><span class="chip"><b>Vet</b>Vet open on Saturdays near me?</span><span class="chip"><b>Landscaper</b>Who does lawn care and landscaping around here?</span></div>
+      <div style="display:flex;gap:14px"><span class="chip"><b>Med spa</b>Where do people around here go for Botox?</span><span class="chip"><b>Realtor</b>Which real estate agent sells homes fastest here?</span><span class="chip"><b>Electrician</b>Licensed electrician for a panel upgrade near me?</span><span class="chip"><b>Contractor</b>Kitchen remodel contractor with good reviews?</span><span class="chip"><b>Vet</b>Vet open on Saturdays near me?</span><span class="chip"><b>Landscaper</b>Who does lawn care and landscaping around here?</span></div>
     </div>
   </div>
 </section>
@@ -479,7 +653,7 @@ footer a:hover{color:var(--ink)}
         <ul class="checks">
           <li><svg><use href="#i-check"/></svg>Reviews, listings and your Google profile</li>
           <li><svg><use href="#i-check"/></svg>Two new pages a month</li>
-          <li style="--k:6"><svg><use href="#i-check"/></svg>Monthly AI report and 15-minute call</li>
+          <li><svg><use href="#i-check"/></svg>Monthly AI report and 15-minute call</li>
         </ul>
         <a href="#scan" class="btn line">Get a free scan first</a>
       </div>
@@ -574,49 +748,96 @@ document.querySelectorAll('[data-scan]').forEach(function(form){
 
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop=matchMedia('(min-width: 981px)');
   var nav=document.getElementById('nav');
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function typeInto(el,text,speed,done){el.textContent='';var i=0;(function t(){el.textContent=text.slice(0,++i);if(i<text.length)el._t=setTimeout(t,speed);else if(done)done()})()}
 
-  // headline words rise in
-  var h1=document.querySelector('.hero h1');
-  if(!reduce){
-    var i=0;
-    h1.querySelectorAll('em').forEach(function(em){em.dataset.keep=1});
-    (function wrap(node){
-      [].slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){
-          var frag=document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function(part){
-            if(!part)return;
-            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
-            var s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=part;frag.appendChild(s);
-          });
-          n.parentNode.replaceChild(frag,n);
-        } else if(n.nodeType===1){wrap(n);}
-      });
-    })(h1);
-    setTimeout(function(){document.getElementById('hero').classList.add('ready')},50);
-  }
-
-  // the AI answer plays out: question, typing, picks, then the missing business
+  // 1. hero answer: question types itself, "searching" shimmer, picks arrive
   var ans=document.getElementById('answer');
   if(!reduce){
-    var q=ans.querySelector('.ask'),t=ans.querySelector('.typing'),r=ans.querySelector('.reply'),li=ans.querySelectorAll('.picks li'),m=ans.querySelector('.missing');
-    var at=function(ms,fn){setTimeout(fn,ms)};
-    at(900,function(){q.classList.add('show')});
-    at(1400,function(){t.classList.add('on')});
-    at(2600,function(){t.classList.remove('on');r.classList.add('show')});
-    li.forEach(function(el,k){at(2800+k*260,function(){el.classList.add('show')})});
-    at(3900,function(){m.classList.add('show')});
+    var askT=ans.querySelector('.ask-text'),q=askT.textContent,th=ans.querySelector('.thinking'),r=ans.querySelector('.reply'),li=ans.querySelectorAll('.picks li'),m=ans.querySelector('.missing');
+    var caret=document.createElement('span');caret.className='caret';
+    askT.textContent='';askT.after(caret);
+    setTimeout(function(){typeInto(askT,q,28,function(){
+      setTimeout(function(){caret.remove();th.classList.add('on')},250);
+      setTimeout(function(){th.classList.remove('on');r.classList.add('show')},1700);
+      li.forEach(function(el,k){setTimeout(function(){el.classList.add('show')},1900+k*240)});
+      setTimeout(function(){m.classList.add('show')},2900);
+    })},800);
   }
 
-  // reveal on scroll
+  // 2. reveal on scroll (blur + rise)
   var rv=document.querySelectorAll('.rv');
   if(!reduce && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
     rv.forEach(function(el){io.observe(el)});
   } else rv.forEach(function(el){el.classList.add('in')});
 
-  // count-up numbers in the sample report
+  // 3. statement lights up word by word as you scroll
+  var st=document.getElementById('statement'),words=[];
+  (function(){
+    var hot=(st.dataset.hot||'').split(',');
+    var parts=st.textContent.split(/(\s+)/);st.textContent='';
+    parts.forEach(function(p){
+      if(/^\s+$/.test(p)||!p){st.appendChild(document.createTextNode(p));return}
+      var s=document.createElement('span');s.className='w';s.textContent=p;
+      if(hot.indexOf(p.replace(/[^\w]/g,''))>-1)s.classList.add('hot');
+      st.appendChild(s);words.push(s);
+    });
+  })();
+
+  // 4. chapters: scroll-scrubbed on desktop, auto-playing tabs on small screens
+  var chapWrap=document.getElementById('chapters'),chaps=[].slice.call(document.querySelectorAll('.chap')),panels=[].slice.call(document.querySelectorAll('.panel')),rail=document.querySelector('.rail'),chapText=document.getElementById('chapText');
+  var current=-1,timers=[];
+  function play(panel){
+    timers.forEach(clearTimeout);timers=[];
+    panel.querySelectorAll('[data-at]').forEach(function(el){el.classList.remove('on')});
+    panel.querySelectorAll('.fix').forEach(function(el){el.classList.remove('done')});
+    panel.querySelectorAll('.ln,.pt').forEach(function(el){el.classList.remove('on')});
+    panel.querySelectorAll('[data-skel]').forEach(function(el){el.classList.remove('gone')});
+    if(reduce){
+      panel.querySelectorAll('[data-at]').forEach(function(el){el.classList.add('on')});
+      panel.querySelectorAll('[data-type]').forEach(function(el){el.textContent=el.dataset.type});
+      panel.querySelectorAll('.fix').forEach(function(el){el.classList.add('done')});
+      panel.querySelectorAll('.ln,.pt').forEach(function(el){el.classList.add('on')});
+      panel.querySelectorAll('[data-skel]').forEach(function(el){el.classList.add('gone')});
+      return;
+    }
+    panel.querySelectorAll('[data-type]').forEach(function(el){el.textContent='';timers.push(setTimeout(function(){el.classList.add('on');typeInto(el,el.dataset.type,32)},+el.dataset.at))});
+    panel.querySelectorAll('[data-at]:not([data-type])').forEach(function(el){timers.push(setTimeout(function(){el.classList.add('on')},+el.dataset.at))});
+    panel.querySelectorAll('[data-done]').forEach(function(el){timers.push(setTimeout(function(){el.classList.add('done')},+el.dataset.done))});
+    panel.querySelectorAll('[data-skel]').forEach(function(el){timers.push(setTimeout(function(){el.classList.add('gone')},+el.dataset.skel))});
+    panel.querySelectorAll('.ln').forEach(function(el){var L=el.getTotalLength();el.style.setProperty('--len',L);timers.push(setTimeout(function(){el.classList.add('on')},+el.dataset.line))});
+    panel.querySelectorAll('.pt').forEach(function(el){timers.push(setTimeout(function(){el.classList.add('on')},+el.dataset.pt))});
+  }
+  function setActive(i){
+    if(i===current)return;current=i;
+    chaps.forEach(function(c,k){c.classList.toggle('on',k===i);c.classList.toggle('done',k<i);c.setAttribute('aria-selected',k===i)});
+    panels.forEach(function(p,k){p.classList.toggle('active',k===i)});
+    chapText.textContent=chaps[i].querySelector('p').textContent;
+    play(panels[i]);
+    if(!desktop.matches || reduce) restartAuto();
+  }
+  // tabs on small screens
+  var autoT=null,chapVisible=false;
+  function restartAuto(){
+    clearTimeout(autoT);
+    if(reduce||desktop.matches||!chapVisible)return;
+    autoT=setTimeout(function(){setActive((current+1)%chaps.length)},6000);
+  }
+  chaps.forEach(function(c,k){c.addEventListener('click',function(){
+    if(desktop.matches && !reduce){
+      var top=chapWrap.getBoundingClientRect().top+scrollY,span=chapWrap.offsetHeight-innerHeight;
+      scrollTo({top:top+span*(k+.5)/chaps.length,behavior:'smooth'});
+    } else {current=-1;setActive(k)}
+  })});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){chapVisible=es[0].isIntersecting;if(chapVisible&&!desktop.matches)restartAuto();else clearTimeout(autoT)},{threshold:.35}).observe(chapWrap);
+  }
+  setActive(0);
+
+  // 5. count-up numbers in the sample report
   var counted=false,report=document.getElementById('report');
   function countUp(){
     counted=true;
@@ -628,31 +849,34 @@ document.querySelectorAll('[data-scan]').forEach(function(form){
     });
   }
 
-  // scroll-linked motion
-  var steps=document.getElementById('steps'),track=steps.querySelector('.track'),stepEls=steps.querySelectorAll('.step'),fin=document.getElementById('final'),bar=nav.querySelector('.progress');
-  var ticking=false;
-  function clamp(v){return Math.max(0,Math.min(1,v))}
+  // 6. everything tied to scroll position
+  var fin=document.getElementById('final'),bar=nav.querySelector('.progress'),ticking=false;
   function onScroll(){
     ticking=false;
     var y=scrollY,vh=innerHeight,doc=document.documentElement.scrollHeight-vh;
     nav.classList.toggle('scrolled',y>8);
     bar.style.setProperty('--p',doc>0?y/doc:0);
     if(reduce)return;
-    // steps line fills as the section crosses the screen
-    var sr=steps.getBoundingClientRect(),sp=clamp((vh*.8-sr.top)/(vh*.5));
-    track.style.setProperty('--s',sp);
-    stepEls.forEach(function(el,k){el.classList.toggle('on',sp>=k/(stepEls.length-1)-.02)});
-    // report tilts flat as it rises into view
+    // statement words
+    var sr=st.getBoundingClientRect(),sp=clamp((vh*.85-sr.top)/(sr.height+vh*.35)),n=Math.round(sp*words.length*1.05);
+    words.forEach(function(w,k){w.classList.toggle('lit',k<n)});
+    // chapters
+    if(desktop.matches){
+      var cr=chapWrap.getBoundingClientRect(),span=chapWrap.offsetHeight-vh,cp=clamp(-cr.top/span);
+      rail.style.setProperty('--rp',cp);
+      setActive(Math.min(chaps.length-1,Math.floor(cp*chaps.length)));
+    }
+    // report tilts flat as it rises
     var rr=report.getBoundingClientRect(),rp=clamp((vh-rr.top)/(vh*.7));
-    report.style.setProperty('--tilt',(1-rp)*18+'deg');
-    report.style.setProperty('--sc',.94+rp*.06);
+    report.style.setProperty('--tilt',(1-rp)*16+'deg');
+    report.style.setProperty('--sc',.95+rp*.05);
     if(!counted && rp>.75)countUp();
-    // closing panel grows to full size
+    // closing panel grows
     var fr=fin.getBoundingClientRect(),fp=clamp((vh-fr.top)/(vh*.6));
     fin.style.setProperty('--fs',.94+fp*.06);
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-  addEventListener('resize',onScroll);
+  addEventListener('resize',function(){current=-1;onScroll();if(current<0)setActive(0)});
   onScroll();
 })();
 </script>
