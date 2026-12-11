@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-table,.kpi b,.num-t{font-variant-numeric:tabular-nums}
+.kpi b,.num-t{font-variant-numeric:tabular-nums}
 ::selection{background:var(--green);color:#fff}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
@@ -104,12 +104,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 /* facts row */
 .facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
-.facts ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;margin:0 auto;padding:6px 12px;max-width:var(--max)}
+.facts ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;list-style:none;margin:0 auto;padding:6px 12px;max-width:var(--max)}
 .facts li{display:flex;align-items:center;gap:10px;padding:14px 22px;font-weight:500;white-space:nowrap;color:var(--ink-2)}
 .facts li svg{width:16px;height:16px;color:var(--green)}
 
 /* scroll-lit statement */
-.statement{font-size:clamp(28px,3.6vw,46px);line-height:1.2;letter-spacing:-.025em;font-weight:600;max-width:24ch;margin:0}
+.statement{font-size:clamp(28px,3.6vw,46px);line-height:1.2;letter-spacing:-.025em;font-weight:600;max-width:30ch;margin:0}
 .statement .w{transition:opacity .35s,filter .35s,color .35s}
 .js .statement .w{opacity:.16;filter:blur(2px)}
 .js .statement .w.lit{opacity:1;filter:none}
@@ -265,6 +265,7 @@ tr:last-child td{border-bottom:0}
 
 /* faq */
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.faq .head{position:sticky;top:110px;margin:0}
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1.5px solid var(--ink)}
 summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
@@ -276,10 +277,12 @@ details[open] p{animation:open .45s var(--ease)}
 @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 
 /* final */
-.final{background:var(--green);color:#fff;border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;transform:scale(var(--fs,1));transform-origin:50% 100%}
+.final{background:var(--green);color:#fff;border-radius:28px;padding:80px 64px;display:grid;grid-template-columns:1fr;gap:36px;justify-items:center;text-align:center;transform:scale(var(--fs,1));transform-origin:50% 100%}
 .final h2{color:#fff}
-.final p{color:#cfe8dc;margin-top:18px;font-size:18px;max-width:46ch}
-.final .scan{margin-top:0;max-width:none}
+.final p{color:#cfe8dc;margin:18px auto 0;font-size:18px;max-width:52ch}
+.final h2{font-size:clamp(32px,4.4vw,56px);max-width:18ch;margin:0 auto}
+.final .scan-note{justify-content:center}
+.final .scan{margin-top:0;width:100%;max-width:620px;text-align:left}
 .final .scan-row{border-color:transparent;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 .final .scan-note{color:#cfe8dc}
 .final .scan-note svg{color:#fff}
@@ -291,6 +294,8 @@ footer{padding:48px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
+
+@media (max-width:1240px){.grid-lines .mid{display:none}}
 
 /* motion */
 @media (prefers-reduced-motion:no-preference){
@@ -330,9 +335,10 @@ footer a:hover{color:var(--ink)}
   section{padding:80px 0}
   .hero{padding:48px 0 56px}
   .hero-grid,.get,.faq,.pricing,.final,.chap-sticky{grid-template-columns:1fr;gap:40px}
-  .get .head{position:static}
+  .get .head,.faq .head{position:static}
   .grid-lines .v{display:none}
   .sources{grid-template-columns:1fr 1fr}
+  .facts ul{grid-template-columns:repeat(2,auto)}
   .links a:not(.btn){display:none}
   .final{padding:48px 32px}
   /* chapters become auto-playing tabs */
@@ -357,6 +363,8 @@ footer a:hover{color:var(--ink)}
   .scan .sep{width:auto;height:1px;margin:0 10px}
   .scan .btn{justify-content:center}
   .sources{grid-template-columns:1fr}
+  .facts ul{grid-template-columns:1fr;justify-content:start}
+  .facts li{padding:10px 8px}
   .kpis{grid-template-columns:1fr}
   .kpi{border-left:0;border-top:1px solid var(--line)}
   .kpi:first-child{border-top:0}
@@ -411,7 +419,7 @@ footer a:hover{color:var(--ink)}
 
 <header class="hero" id="hero">
   <div class="grid-lines" aria-hidden="true">
-    <i class="v" style="left:8%;--d:.05s"></i><i class="v" style="left:50%;--d:.2s"></i><i class="v" style="left:92%;--d:.35s"></i>
+    <i class="v" style="left:max(8px,calc(50% - 572px));--d:.05s"></i><i class="v mid" style="left:50%;--d:.2s"></i><i class="v" style="right:max(8px,calc(50% - 572px));--d:.35s"></i>
     <i class="h" style="top:28px;--d:.1s"></i><i class="h" style="bottom:28px;--d:.3s"></i>
   </div>
   <div class="wrap hero-grid">
@@ -458,11 +466,9 @@ footer a:hover{color:var(--ink)}
 <div class="facts">
   <ul>
     <li style="--k:0"><svg><use href="#i-check"/></svg>From $750 a month</li>
-    <li style="--k:1"><svg><use href="#i-check"/></svg>Month to month</li>
-    <li style="--k:2"><svg><use href="#i-check"/></svg>No setup fee</li>
-    <li style="--k:3"><svg><use href="#i-check"/></svg>We do the work for you</li>
-    <li style="--k:4"><svg><use href="#i-check"/></svg>Real reviews from real customers only</li>
-    <li style="--k:5"><svg><use href="#i-check"/></svg>Checked against the same questions every month</li>
+    <li style="--k:1"><svg><use href="#i-check"/></svg>Month to month, no setup fee</li>
+    <li style="--k:2"><svg><use href="#i-check"/></svg>We do the work for you</li>
+    <li style="--k:3"><svg><use href="#i-check"/></svg>Same questions checked every month</li>
   </ul>
 </div>
 
