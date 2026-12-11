@@ -29,7 +29,7 @@ h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.035em}
 h2{font-size:clamp(30px,3.8vw,46px)}
 h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
 p{margin:0}
-.lead{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:36ch}
+.lead{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:42ch}
 .sub{color:var(--muted);max-width:58ch;margin-top:16px;font-size:18px}
 section{padding:112px 0}
 .head{margin-bottom:56px}
@@ -53,7 +53,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo i svg{width:14px;height:14px;color:#fff}
 .links{display:flex;align-items:center;gap:30px;font-size:15px}
 .links a:not(.btn){text-decoration:none;color:var(--ink-2)}
-.links a:not(.btn):hover{color:var(--ink)}
+.links a:not(.btn):hover,.links a.active{color:var(--ink)}
+.links a:not(.btn){position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transition:transform .35s var(--ease)}
+.links a.active::after{transform:scaleX(1)}
 .links .btn{padding:10px 16px;font-size:15px}
 
 /* hero */
@@ -75,7 +78,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .scan .sep{width:1px;background:var(--line);margin:6px 0}
 .scan-note{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
 .scan-note span{display:inline-flex;align-items:center;gap:6px}
-.scan-note svg{width:14px;height:14px;color:var(--green)}
+.scan-note svg{width:14px;height:14px;color:var(--green);flex:none}
 .scan-err{display:none;color:var(--red);font-size:14px;margin-top:10px}
 .scan.invalid .scan-err{display:block}
 .scan.invalid .scan-row{animation:nudge .4s var(--ease)}
@@ -290,8 +293,11 @@ details[open] p{animation:open .45s var(--ease)}
 .final .btn{background:var(--ink)}
 .final .btn:hover{background:#000}
 
-footer{padding:48px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+footer{padding:56px 0 40px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px 48px;align-items:flex-start}
+footer .about p{margin-top:12px;max-width:34ch}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:10px 40px}
+footer .legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;gap:6px 24px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
@@ -385,6 +391,18 @@ footer a:hover{color:var(--ink)}
   .card .day{display:none}
 }
 .chap-text{display:none;margin-top:20px;color:var(--muted)}
+@media (max-width:600px){
+  .compare table,.report table{min-width:0}
+  .compare thead,.report thead{display:none}
+  .compare tr,.report tr{display:block;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .compare tr:last-child,.report tr:last-child{border-bottom:0}
+  .compare td,.report td{display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;padding:5px 0;text-align:right;font-size:15px}
+  .compare td::before,.report td::before{content:attr(data-label);color:var(--muted);font-size:13.5px;font-weight:500;text-align:left}
+  .compare td:first-child,.report td:first-child{display:block;text-align:left;font-weight:600;color:var(--ink);padding:0 0 8px}
+  .compare td:first-child::before,.report td:first-child::before{content:none}
+  .compare td.us{background:none;color:var(--green)}
+  .compare td.us::before{color:var(--green);font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -599,9 +617,9 @@ footer a:hover{color:var(--ink)}
           <table>
             <thead><tr><th>Customer question</th><th>ChatGPT</th><th>Google AI</th><th>Named instead</th></tr></thead>
             <tbody>
-              <tr><td>Best roofing company in [city] for a roof replacement</td><td><span class="pill n">Not named</span></td><td><span class="pill y">Named #4</span></td><td>Roofer A, Roofer B</td></tr>
-              <tr><td>Who to call for a roof leak repair in [city]</td><td><span class="pill y">Named #2</span></td><td><span class="pill y">Named #3</span></td><td>Roofer C</td></tr>
-              <tr><td>Roofer that helps with storm-damage insurance claims</td><td><span class="pill n">Not named</span></td><td><span class="pill n">Not named</span></td><td>Roofer A, Roofer D</td></tr>
+              <tr><td>Best roofing company in [city] for a roof replacement</td><td data-label="ChatGPT"><span class="pill n">Not named</span></td><td data-label="Google AI"><span class="pill y">Named #4</span></td><td data-label="Named instead">Roofer A, Roofer B</td></tr>
+              <tr><td>Who to call for a roof leak repair in [city]</td><td data-label="ChatGPT"><span class="pill y">Named #2</span></td><td data-label="Google AI"><span class="pill y">Named #3</span></td><td data-label="Named instead">Roofer C</td></tr>
+              <tr><td>Roofer that helps with storm-damage insurance claims</td><td data-label="ChatGPT"><span class="pill n">Not named</span></td><td data-label="Google AI"><span class="pill n">Not named</span></td><td data-label="Named instead">Roofer A, Roofer D</td></tr>
             </tbody>
           </table>
         </div>
@@ -681,11 +699,11 @@ footer a:hover{color:var(--ink)}
       <table>
         <thead><tr><th></th><th>AI visibility software</th><th>Large SEO agencies</th><th class="us">Pickedly</th></tr></thead>
         <tbody>
-          <tr><td>Who does the work</td><td>You</td><td>The agency</td><td class="us">Us</td></tr>
-          <tr><td>Typical price</td><td>About $40 to $250 a month</td><td>Often $3,000+ a month</td><td class="us">$750 to $1,500 a month</td></tr>
-          <tr><td>Contract</td><td>Monthly</td><td>Often 6 to 12 months</td><td class="us">Month to month</td></tr>
-          <tr><td>Built for</td><td>Marketing teams</td><td>Larger brands</td><td class="us">Local businesses</td></tr>
-          <tr><td>How you see results</td><td>A dashboard you read yourself</td><td>Varies</td><td class="us">Same 15 questions each month, plus the day-90 check</td></tr>
+          <tr><td>Who does the work</td><td data-label="AI visibility software">You</td><td data-label="Large SEO agencies">The agency</td><td data-label="Pickedly" class="us">Us</td></tr>
+          <tr><td>Typical price</td><td data-label="AI visibility software">About $40 to $250 a month</td><td data-label="Large SEO agencies">Often $3,000+ a month</td><td data-label="Pickedly" class="us">$750 to $1,500 a month</td></tr>
+          <tr><td>Contract</td><td data-label="AI visibility software">Monthly</td><td data-label="Large SEO agencies">Often 6 to 12 months</td><td data-label="Pickedly" class="us">Month to month</td></tr>
+          <tr><td>Built for</td><td data-label="AI visibility software">Marketing teams</td><td data-label="Large SEO agencies">Larger brands</td><td data-label="Pickedly" class="us">Local businesses</td></tr>
+          <tr><td>How you see results</td><td data-label="AI visibility software">A dashboard you read yourself</td><td data-label="Large SEO agencies">Varies</td><td data-label="Pickedly" class="us">Same 15 questions each month, plus the day-90 check</td></tr>
         </tbody>
       </table>
     </div>
@@ -734,9 +752,20 @@ footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <a href="#" class="logo" style="font-size:17px"><i style="width:20px;height:20px"><svg style="width:12px;height:12px"><use href="#i-check"/></svg></i>Pickedly</a>
-    <span>© 2026 Pickedly · <a href="mailto:hello@pickedly.co">hello@pickedly.co</a></span>
+    <div class="about">
+      <a href="#" class="logo" style="font-size:18px"><i style="width:22px;height:22px"><svg style="width:13px;height:13px"><use href="#i-check"/></svg></i>Pickedly</a>
+      <p>Done-for-you work to get local businesses named when customers ask AI who to hire.</p>
+    </div>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#included">What we do</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#scan">Free AI scan</a></li>
+      <li><a href="mailto:hello@pickedly.co">hello@pickedly.co</a></li>
+    </ul>
   </div>
+  <div class="wrap legal"><span>© 2026 Pickedly</span><span>No fake reviews. No guaranteed rankings.</span></div>
 </footer>
 
 <script>
@@ -853,6 +882,14 @@ document.querySelectorAll('[data-scan]').forEach(function(form){
       function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-k,4);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(step)}
       requestAnimationFrame(step);
     });
+  }
+
+  // nav: mark the section in view
+  var navLinks=[].slice.call(document.querySelectorAll('.links a[href^="#"]:not(.btn)'));
+  if('IntersectionObserver' in window){
+    var navIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    navLinks.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)navIO.observe(t)});
+    ['hero','scan'].forEach(function(id){var t=document.getElementById(id);if(t)navIO.observe(t)});
   }
 
   // 6. everything tied to scroll position
