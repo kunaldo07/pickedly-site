@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickedly for roofers: get named when homeowners ask AI for a roofer</title>
+<link rel="canonical" href="https://pickedly.co/roofers/">
+<meta name="theme-color" content="#0c6b47">
+<meta name="description" content="When a homeowner asks ChatGPT for a roofer, it names three. We work on what it reads, mostly your Google reviews and the local best-of sites, and check every month whether you made the list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/pickedly.css">
+<style>
+.trade-hero{padding:80px 0 72px}
+.trade-hero h1{font-size:clamp(38px,5vw,60px)}
+.trade-hero h1 em{font-style:normal;color:var(--green)}
+.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.why .head{position:sticky;top:110px;margin:0}
+.mini-price{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border:2px solid var(--green);border-radius:20px;padding:30px 36px;background:#fff}
+.mini-price .amt{margin:0}
+@media (max-width:980px){.why{grid-template-columns:1fr;gap:40px}.why .head{position:static}.mini-price{grid-template-columns:1fr;gap:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+<nav id="nav">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Pickedly home"><i><svg><use href="#i-check"/></svg></i>Pickedly</a>
+    <div class="links">
+      <a href="/#how">How it works</a>
+      <a href="/#included">What we do</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/#faq">Questions</a>
+      <a href="#scan" class="btn">Free AI scan</a>
+    </div>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<header class="trade-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Homeowners ask ChatGPT for a roofer. It names <em>three</em>.</h1>
+      <p class="lead" style="margin-top:24px">We tested it in Largo, Florida. ChatGPT picked three roofers and left out one with 268 Google reviews who pays for ads every month. We work on what it reads, so your name has a better chance of being one of the three.</p>
+      <form class="scan" data-scan novalidate>
+        <div class="scan-row">
+          <label for="b1" hidden>Business name</label>
+          <input id="b1" name="business" placeholder="Roofing company name" autocomplete="organization" required>
+          <span class="sep" aria-hidden="true"></span>
+          <label for="c1" hidden>City</label>
+          <input id="c1" name="city" placeholder="City" autocomplete="address-level2" required>
+          <button class="btn" type="submit">Get my free scan <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="scan-err" role="alert">We need your business name and city to run the scan.</p>
+        <div class="scan-note"><span><svg><use href="#i-check"/></svg>10 questions homeowners ask in your town</span><span><svg><use href="#i-check"/></svg>Back to you in 2 working days</span><span><svg><use href="#i-check"/></svg>Free</span></div>
+      </form>
+    </div>
+    <figure class="answer" aria-label="A real ChatGPT answer about roofers in Largo, Florida">
+      <div class="answer-top"><b><span class="dot"></span>ChatGPT</b><span>Real answer from Dec 2026, names hidden</span></div>
+      <div class="answer-body" style="min-height:0">
+        <div class="ask">Who is the best roofing company in Largo, Florida for a roof replacement?</div>
+        <div class="reply show">Here are my top picks:
+          <ol class="picks">
+            <li class="show"><span class="rank">1</span><strong>Roofer A</strong><span class="meta">5.0 ★ · 139 reviews</span></li>
+            <li class="show"><span class="rank">2</span><strong>Roofer B</strong><span class="meta">4.9 ★ · 250 reviews</span></li>
+            <li class="show"><span class="rank">3</span><strong>Roofer C</strong><span class="meta">4.9 ★ · 147 reviews</span></li>
+          </ol>
+        </div>
+        <div class="missing show"><span class="rank">?</span><span>Missing: a Largo roofer with 268 Google reviews who pays for ads every month.</span></div>
+      </div>
+      <figcaption class="answer-foot">ChatGPT took these names from three "best roofers in Largo" websites.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section style="background:var(--soft)">
+  <div class="wrap why">
+    <div class="head">
+      <h2>What we'd work on for a roofer</h2>
+      <p class="sub">In our Largo test, the sites ChatGPT used ranked roofers mainly by Google rating and review count.</p>
+    </div>
+    <div class="items">
+      <div class="item"><span class="ico"><svg><use href="#i-star"/></svg></span><div><h3>Reviews after every job <span class="tag">Matters most</span></h3><p>Every homeowner gets a review request when the job is done. We reply to every review, storm-season complaints included.</p></div></div>
+      <div class="item"><span class="ico"><svg><use href="#i-list"/></svg></span><div><h3>The "best roofers in [town]" sites</h3><p>We find the local lists AI pulls from, claim your listing on each and fix wrong phone numbers or service areas.</p></div></div>
+      <div class="item"><span class="ico"><svg><use href="#i-page"/></svg></span><div><h3>Pages for the jobs you want</h3><p>Pages like "Roof replacement in Largo" or "Storm damage repair in Seminole", written from your real jobs and warranty. Nothing goes live until you approve it.</p></div></div>
+      <div class="item"><span class="ico"><svg><use href="#i-chart"/></svg></span><div><h3>The same 15 questions every month</h3><p>We ask ChatGPT and Google's AI what homeowners ask and show you whether you were named and who was named instead.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="mini-price">
+      <div class="amt">$750<small> / month</small></div>
+      <div><h3>Founding rate for the first three clients</h3><p class="sub" style="margin-top:6px">Then $1,500 a month. Month to month, no setup fee. On day 90, if you're not named in more answers than on day one, month four is free.</p></div>
+      <a href="#scan" class="btn">Free AI scan first</a>
+    </div>
+  </div>
+</section>
+
+<section id="scan" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div><h2>See what ChatGPT tells homeowners in your town</h2><p>Send us your business name and city. We'll send back 10 roofing questions, who got named for each, and whether you were one of them.</p></div>
+      <form class="scan" data-scan novalidate>
+        <div class="scan-row">
+          <label for="b2" hidden>Business name</label>
+          <input id="b2" name="business" placeholder="Roofing company name" autocomplete="organization" required>
+          <span class="sep" aria-hidden="true"></span>
+          <label for="c2" hidden>City</label>
+          <input id="c2" name="city" placeholder="City" autocomplete="address-level2" required>
+          <button class="btn" type="submit">Get my free scan <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="scan-err" role="alert">We need your business name and city to run the scan.</p>
+        <div class="scan-note"><span><svg><use href="#i-check"/></svg>This opens an email to hello@pickedly.co with your details filled in</span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <a href="/" class="logo" style="font-size:18px"><i style="width:22px;height:22px"><svg style="width:13px;height:13px"><use href="#i-check"/></svg></i>Pickedly</a>
+      <p>Done-for-you work to get local businesses named when customers ask AI who to hire.</p>
+    </div>
+    <ul>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#included">What we do</a></li>
+      <li><a href="/#faq">Questions</a></li>
+      <li><a href="/#scan">Free AI scan</a></li>
+      <li><a href="mailto:hello@pickedly.co">hello@pickedly.co</a></li>
+    </ul>
+  </div>
+  <div class="wrap legal"><span>© 2026 Pickedly</span><span>No fake reviews. No guaranteed rankings.</span></div>
+</footer>
+<script>
+document.querySelectorAll('[data-scan]').forEach(function(form){
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=form.business.value.trim(), c=form.city.value.trim();
+    form.classList.remove('invalid');
+    if(!b||!c){void form.offsetWidth;form.classList.add('invalid');(b?form.city:form.business).focus();return;}
+    var body='Business name: '+b+'\nCity: '+c+'\nTrade: Roofing\nWebsite:\n';
+    location.href='mailto:hello@pickedly.co?subject='+encodeURIComponent('Free AI scan: '+b)+'&body='+encodeURIComponent(body);
+  });
+});
+(function(){
+  var nav=document.getElementById('nav'),bar=nav.querySelector('.progress'),t=false;
+  function f(){t=false;var d=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('scrolled',scrollY>8);bar.style.setProperty('--p',d>0?scrollY/d:0)}
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+})();
+</script>
+</body>
+</html>
