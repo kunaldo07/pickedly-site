@@ -62,9 +62,14 @@
           <span class="sep" aria-hidden="true"></span>
           <label for="c1" hidden>City</label>
           <input id="c1" name="city" placeholder="City" autocomplete="address-level2" required>
+          <span class="brk" aria-hidden="true"></span>
+          <label for="e1" hidden>Email</label>
+          <input id="e1" name="email" type="email" placeholder="Email to send the scan to" autocomplete="email" required>
+          <span class="hp" aria-hidden="true"><label for="w1">Website</label><input id="w1" name="website" tabindex="-1" autocomplete="off"></span>
           <button class="btn" type="submit">Get my free scan <svg><use href="#i-arrow"/></svg></button>
         </div>
-        <p class="scan-err" role="alert">We need your business name and city to run the scan.</p>
+        <p class="scan-err" role="alert"></p>
+        <p class="scan-done" role="status" hidden><b>Got it.</b> We'll email your scan within two working days.</p>
         <div class="scan-note"><span><svg><use href="#i-check"/></svg>10 questions homeowners ask in your town</span><span><svg><use href="#i-check"/></svg>Back to you in 2 working days</span><span><svg><use href="#i-check"/></svg>Free</span></div>
       </form>
     </div>
@@ -114,7 +119,7 @@
 <section id="scan" style="padding-top:0">
   <div class="wrap">
     <div class="final">
-      <div><h2>See what ChatGPT tells homeowners in your town</h2><p>Send us your business name and city. We'll send back 10 roofing questions, who got named for each, and whether you were one of them.</p></div>
+      <div><h2>See what ChatGPT tells homeowners in your town</h2><p>Send us your business name, city and email. We'll send back 10 roofing questions, who got named for each, and whether you were one of them.</p></div>
       <form class="scan" data-scan novalidate>
         <div class="scan-row">
           <label for="b2" hidden>Business name</label>
@@ -122,10 +127,15 @@
           <span class="sep" aria-hidden="true"></span>
           <label for="c2" hidden>City</label>
           <input id="c2" name="city" placeholder="City" autocomplete="address-level2" required>
+          <span class="brk" aria-hidden="true"></span>
+          <label for="e2" hidden>Email</label>
+          <input id="e2" name="email" type="email" placeholder="Email to send the scan to" autocomplete="email" required>
+          <span class="hp" aria-hidden="true"><label for="w2">Website</label><input id="w2" name="website" tabindex="-1" autocomplete="off"></span>
           <button class="btn" type="submit">Get my free scan <svg><use href="#i-arrow"/></svg></button>
         </div>
-        <p class="scan-err" role="alert">We need your business name and city to run the scan.</p>
-        <div class="scan-note"><span><svg><use href="#i-check"/></svg>This opens an email to hello@pickedly.co with your details filled in</span></div>
+        <p class="scan-err" role="alert"></p>
+        <p class="scan-done" role="status" hidden><b>Got it.</b> We'll email your scan within two working days.</p>
+        <div class="scan-note"><span><svg><use href="#i-check"/></svg>Free. Back to you in 2 working days</span></div>
       </form>
     </div>
   </div>
@@ -150,13 +160,26 @@
 </footer>
 <script>
 document.querySelectorAll('[data-scan]').forEach(function(form){
+  var err=form.querySelector('.scan-err'),done=form.querySelector('.scan-done'),btn=form.querySelector('button'),busy=false;
+  function fail(msg,field){err.textContent=msg;void form.offsetWidth;form.classList.add('invalid');if(field)field.focus()}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var b=form.business.value.trim(), c=form.city.value.trim();
+    if(busy)return;
+    var b=form.business.value.trim(),c=form.city.value.trim(),m=form.email.value.trim();
     form.classList.remove('invalid');
-    if(!b||!c){void form.offsetWidth;form.classList.add('invalid');(b?form.city:form.business).focus();return;}
-    var body='Business name: '+b+'\nCity: '+c+'\nTrade: Roofing\nWebsite:\n';
-    location.href='mailto:hello@pickedly.co?subject='+encodeURIComponent('Free AI scan: '+b)+'&body='+encodeURIComponent(body);
+    if(form.website.value){form.classList.add('sent');done.hidden=false;return;}
+    if(!b||!c){fail('We need your business name and city to run the scan.',b?form.city:form.business);return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){fail('Enter an email we can send the scan to.',form.email);return;}
+    var data=new FormData();
+    data.set('access_key','d8c59a3a-42da-4acb-8680-5eafce5f3ed9');
+    data.set('subject','Free AI scan: '+b);
+    data.set('from_name','Pickedly scan form (roofers page)');
+    data.set('business',b);data.set('city',c);data.set('email',m);data.set('trade','Roofing');
+    busy=true;btn.disabled=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:data})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error('Form service answered '+r.status)})})
+      .then(function(){form.classList.add('sent');done.hidden=false})
+      .catch(function(x){console.error('Could not send scan request',x);busy=false;btn.disabled=false;fail("We couldn't send that. Please email hello@pickedly.co instead.")});
   });
 });
 (function(){

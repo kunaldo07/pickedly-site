@@ -70,6 +70,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .scan-err{display:none;color:var(--red);font-size:14px;margin-top:10px}
 .scan.invalid .scan-err{display:block}
 .scan.invalid .scan-row{animation:nudge .4s var(--ease)}
+.scan-row{flex-wrap:wrap}
+.scan .brk{flex:0 0 calc(100% - 12px);height:1px;margin:0 6px;background:var(--line)}
+.scan .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.scan .btn:disabled{opacity:.6;cursor:default}
+.scan-done{padding:18px 20px;background:var(--white);color:var(--ink);border:1.5px solid var(--green);border-radius:14px;font-size:17px}
+.scan.sent .scan-row,.scan.sent .scan-note,.scan.sent .scan-err{display:none}
 @keyframes nudge{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 
 /* AI answer card */
@@ -355,6 +361,8 @@ footer a:hover{color:var(--ink)}
   .lead{font-size:18px}
   .scan-row{flex-direction:column;padding:6px}
   .scan .sep{width:auto;height:1px;margin:0 10px}
+  .scan-row{flex-wrap:nowrap}
+  .scan .brk{flex:none;height:1px;margin:0 10px}
   .scan .btn{justify-content:center}
   .sources{grid-template-columns:1fr}
   .facts ul{grid-template-columns:1fr;justify-content:start}
